@@ -2,6 +2,12 @@
 
 Convert SVG files directly into [Ergogen](https://docs.ergogen.xyz/) keyboard footprint files. No intermediate steps, no web tools - just SVG in, footprint out.
 
+## Preview
+
+| Figma (SVG source) | Ergogen (generated footprint) |
+|:---:|:---:|
+| ![SVG in Figma](assets/figma-preview.png) | ![Footprint in Ergogen](assets/ergogen-preview.png) |
+
 ## What it does
 
 Takes an SVG file with `<path>` elements and produces a ready-to-use Ergogen footprint `.js` file with KiCad polygon data. It handles:
