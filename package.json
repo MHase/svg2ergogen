@@ -1,0 +1,23 @@
+{
+  "name": "svg2ergogen",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Convert SVG files to Ergogen keyboard footprint files",
+  "bin": {
+    "svg2ergogen": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "npx tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.8",
+    "commander": "^13.1.0",
+    "svg-path-commander": "^2.1.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.23.1",
+    "typescript": "^5.8.3"
+  }
+}
