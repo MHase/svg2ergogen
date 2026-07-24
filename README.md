@@ -185,6 +185,49 @@ pcbs:
 - **Simplify complex artwork.** Fewer path nodes = smaller footprint file and faster PCB rendering. In Inkscape: Path → Simplify. Or use `--simplify` flag.
 - **Check winding direction.** Each closed subpath becomes one filled polygon. Holes in your SVG (counter-wound subpaths) will appear as separate filled shapes in KiCad.
 
+## Known limitations
+
+Not every SVG will look perfect out of the box. The most common issue:
+
+### Filled shapes look like solid blobs
+
+**The problem:** SVGs with complex outlines (flowers, illustrations, line art) get converted into filled polygons by default. KiCad's `fp_poly` with `(fill solid)` turns each closed path into a paint-bucket-style solid shape - you lose all the internal detail and just see the outer contour filled in.
+
+**Example:** A flower SVG with 77 subpaths becomes 77 solid blobs instead of recognizable petals and stems.
+
+| SVG source | Default (solid fill - broken) | With `--outline` (fixed) |
+|:---:|:---:|:---:|
+| ![SVG source](assets/complex-figma-preview.png) | ![Solid blob](assets/complex-broken.png) | ![Outline mode](assets/complex-fixed.png) |
+
+**The fix:** Use `--outline` mode to render strokes instead of fills:
+
+```bash
+# Before (broken - solid blob)
+svg2ergogen flower.svg -w 15 -o footprints/flower.js
+
+# After (fixed - visible outlines)
+svg2ergogen flower.svg -w 15 --outline --simplify 0.1 -o footprints/flower.js
+```
+
+### Output file too large
+
+Complex SVGs can produce tens of thousands of points and files over 100KB. This slows down Ergogen and KiCad.
+
+**The fix:** Combine `--simplify` with lower `--samples`:
+
+```bash
+# 7921 points → 879 points (89% reduction)
+svg2ergogen complex.svg -w 15 --simplify 0.1 --samples 5 -o footprints/complex.js
+```
+
+### General rule of thumb
+
+| SVG type | Recommended flags |
+|----------|-------------------|
+| Simple logo / icon (solid silhouette) | Default (no extra flags needed) |
+| Detailed artwork / illustration | `--outline --simplify 0.1` |
+| Very complex SVG (thousands of nodes) | `--outline --simplify 0.3 --samples 5` |
+
 ## Tuning output quality
 
 **Too many points?** Use `--simplify 0.1` (or higher for more reduction). Also lower `--samples` (e.g. `--samples 10`).
